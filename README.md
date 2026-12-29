@@ -486,7 +486,7 @@ The extension never modifies YouTube account state, cookies or login sessions, a
 
 ## Privacy
 
-See [PRIVACY.md](PRIVACY.md) for the full policy. Summary:
+See [PRIVACY.md](PRIVACY.md) or the standalone web page [privacy_policy.html](privacy_policy.html) for the full policy. Summary:
 
 - All classification, filtering and replacement rendering happens locally in your browser.
 - No personal information, browsing history, analytics or telemetry is collected or transmitted.

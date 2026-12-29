@@ -18,9 +18,10 @@ On `youtube.com` pages where the extension is active, content scripts read infor
 
 - video IDs, titles, channel names, channel links/handles, and visible description snippets;
 - page type (homepage, watch page, Shorts, search results, subscriptions);
-- card layout and element state needed to hide or replace a card.
+- card layout and element state needed to hide or replace a card;
+- when **Inspect audio language** is enabled (default on), the same-origin watch-page player metadata (audio track names/languages, auto-caption languages) for videos that still look allowed, and YouTube's public oEmbed endpoint to obtain an author name for cards that show no channel name.
 
-This information is used to classify the likely origin of a recommendation, decide whether to allow, hide, replace, or flag it for review, and to build a replacement card.
+This information is used to classify the likely origin of a recommendation, decide whether to allow, hide, replace, or flag it for review, and to build a replacement card. The watch-page response is read as a stream and cancelled as soon as the player metadata is complete; it is never uploaded anywhere.
 
 The extension does **not** access or modify your YouTube account data, cookies, login state, passwords, payment information, or private messages. It does not read pages outside `youtube.com` (except that the optional background worker calls `www.googleapis.com` when you configure an API key).
 
@@ -34,6 +35,8 @@ Using the browser's `storage.local` API, the extension stores on your device:
 | `ycf_stats` | Local counters: scanned, allowed, blocked, replaced, uncertain, unknown, and breakdown counts by country/language. |
 | `ycf_review_queue` | Up to 60 uncertain items (title, channel, thumbnail URL, scores, reason, evidence) awaiting your review. |
 | `ycf_classification_cache` | Up to 800 recent local classification results (scores and evidence, 7-day TTL) to avoid re-processing the same videos. |
+| `ycf_audio_cache` | Up to 800 parsed audio-language results (7-day TTL) from same-origin watch-page reads, so each video is probed only once. |
+| `ycf_detected_channels` | Channels identified as belonging to a blocked country, so their other videos can be hidden automatically. |
 | `ycf_meta_cache` | Up to 600 video and 300 channel metadata entries from the optional YouTube Data API (7-day TTL). |
 | `ycf_search_cache` | Up to 40 replacement search result sets (6-hour TTL). |
 | `ycf_replacement_pool` | Up to 240 eligible replacement candidates previously discovered. |

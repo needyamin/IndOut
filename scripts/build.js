@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const COPY_ENTRIES = [
   "popup", "options", "content", "background", "data", "utils", "icons", "assets", "docs",
-  "README.md", "PRIVACY.md", "LICENSE"
+  "README.md", "PRIVACY.md", "privacy_policy.html", "LICENSE"
 ];
 
 function copyRecursive(src, dest) {

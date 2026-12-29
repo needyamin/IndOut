@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — IndOut</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+    header {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 24px;
+      margin-bottom: 36px;
+    }
+    h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; color: #0f172a; }
+    h2 { font-size: 20px; margin: 36px 0 12px; color: #0f172a; }
+    h3 { font-size: 16px; margin: 24px 0 8px; color: #0f172a; }
+    p, li { margin: 0 0 12px; }
+    ul, ol { padding-left: 22px; }
+    .meta { color: #64748b; font-size: 14px; }
+    .summary {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 24px 0 32px;
+    }
+    .summary ul { margin: 0; }
+    .summary li { margin-bottom: 8px; }
+    .summary li:last-child { margin-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+    th, td { text-align: left; border: 1px solid #e2e8f0; padding: 10px 12px; vertical-align: top; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+    a { color: #2563eb; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 14px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f172a; color: #cbd5e1; }
+      h1, h2, h3, th { color: #f8fafc; }
+      header, footer { border-color: #334155; }
+      .summary, th { background: #1e293b; border-color: #334155; }
+      .summary { background: #172033; }
+      code { background: #334155; color: #e2e8f0; }
+      th, td { border-color: #334155; }
+      .meta, footer { color: #94a3b8; }
+      a { color: #60a5fa; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Privacy Policy — IndOut</h1>
+      <p class="meta">Effective date: December 30, 2026 · Version 1.1.4 · Chrome and Firefox (Manifest V3)</p>
+      <p class="meta">IndOut was formerly named YouTube Country Filter. This policy applies to both names.</p>
+    </header>
+
+    <p>IndOut (“the extension”, “we”, “us”) is a local browser extension for Chrome and Firefox that filters YouTube recommendations by the creator's likely country of origin and spoken language. This policy explains what data the extension processes, where it is stored, and what — if anything — leaves your browser.</p>
+
+    <div class="summary">
+      <strong>In short</strong>
+      <ul>
+        <li><strong>No accounts, no analytics, no telemetry, no advertising, no tracking.</strong></li>
+        <li><strong>No personal information or browsing history is collected or transmitted.</strong></li>
+        <li>Classification and filtering run <strong>locally in your browser</strong>.</li>
+        <li>Outbound requests go only to YouTube itself (from your browser, with your own session) and — only if you choose to add a key — to Google's YouTube Data API v3. Nothing is sent to any server operated by the extension's authors.</li>
+        <li>Settings, statistics, review items and caches are stored in <strong>extension-local storage</strong> on your device.</li>
+      </ul>
+    </div>
+
+    <h2>What the extension processes</h2>
+    <p>On <code>youtube.com</code> pages where the extension is active, content scripts read information already rendered in the page for recommendation cards, such as:</p>
+    <ul>
+      <li>video IDs, titles, channel names, channel links/handles and visible description snippets;</li>
+      <li>page type (homepage, watch page, Shorts, search results, subscriptions);</li>
+      <li>card layout and element state needed to hide or replace a card;</li>
+      <li>when <strong>Inspect audio language</strong> is enabled (default on), the same-origin watch-page player metadata (audio track names/languages, auto-caption languages) for videos that still look allowed, and YouTube's public oEmbed endpoint to obtain an author name for cards that show no channel name.</li>
+    </ul>
+    <p>This information is used to classify the likely origin of a recommendation, decide whether to allow, hide, replace or flag it for review, and to build a replacement card. The watch-page response is read as a stream and cancelled as soon as the player metadata is complete; it is never uploaded anywhere.</p>
+    <p>The extension does <strong>not</strong> access or modify your YouTube account data, cookies, login state, passwords, payment information or private messages. It does not read pages outside <code>youtube.com</code>, except that the optional background worker calls <code>www.googleapis.com</code> when you configure an API key.</p>
+
+    <h2>Data usage disclosures</h2>
+    <p>For the Chrome Web Store data-usage categories:</p>
+    <table>
+      <thead><tr><th>Category</th><th>Used?</th><th>Explanation</th></tr></thead>
+      <tbody>
+        <tr><td>Website content</td><td>Yes (local only)</td><td>Reads public YouTube recommendation-card content and watch-page player metadata in the page to classify and filter videos. Not transmitted to the extension's authors.</td></tr>
+        <tr><td>Web history</td><td>No</td><td>Does not build or transmit a list of visited pages, page titles or visit times.</td></tr>
+        <tr><td>User activity</td><td>No</td><td>No click, scroll, keystroke or network-activity logging.</td></tr>
+        <tr><td>Personally identifiable information</td><td>No</td><td>No name, address, email, age or identifier is collected; public channel names on YouTube cards are processed locally as content signals.</td></tr>
+        <tr><td>Authentication information</td><td>No</td><td>Never reads passwords, credentials or login cookies. The optional API key you enter is your own Google developer key, stored locally and sent only to Google.</td></tr>
+        <tr><td>Personal communications</td><td>No</td><td>Does not read messages, emails, chats or comments.</td></tr>
+        <tr><td>Location</td><td>No</td><td>Does not use IP address, GPS or device location; country is inferred from channel/video metadata only.</td></tr>
+        <tr><td>Health information</td><td>No</td><td>Not collected.</td></tr>
+        <tr><td>Financial and payment information</td><td>No</td><td>Not collected.</td></tr>
+      </tbody>
+    </table>
+    <p>IndOut does not sell or transfer user data to third parties, does not use data for purposes unrelated to its single purpose, and does not use data to determine creditworthiness or for lending purposes.</p>
+
+    <h2>What is stored locally</h2>
+    <p>Using the browser's <code>storage.local</code> API, the extension stores on your device:</p>
+    <table>
+      <thead><tr><th>Storage key</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>ycf_settings</code></td><td>Your settings: modes, country lists, language blacklist, policies, toggles, thresholds, and an <code>apiConfigured</code> flag (not the key itself).</td></tr>
+        <tr><td><code>ycf_stats</code></td><td>Local counters: scanned, allowed, blocked, replaced, uncertain, unknown, and breakdown counts by country/language.</td></tr>
+        <tr><td><code>ycf_review_queue</code></td><td>Up to 60 uncertain items (title, channel, thumbnail URL, scores, reason, evidence) awaiting your review.</td></tr>
+        <tr><td><code>ycf_classification_cache</code></td><td>Up to 800 recent local classification results (scores and evidence, 7-day TTL) to avoid re-processing the same videos.</td></tr>
+        <tr><td><code>ycf_audio_cache</code></td><td>Up to 800 parsed audio-language results (7-day TTL) from same-origin watch-page reads, so each video is probed only once.</td></tr>
+        <tr><td><code>ycf_detected_channels</code></td><td>Channels identified as belonging to a blocked country, so their other videos can be hidden automatically.</td></tr>
+        <tr><td><code>ycf_meta_cache</code></td><td>Up to 600 video and 300 channel metadata entries from the optional YouTube Data API (7-day TTL).</td></tr>
+        <tr><td><code>ycf_search_cache</code></td><td>Up to 40 replacement search result sets (6-hour TTL).</td></tr>
+        <tr><td><code>ycf_replacement_pool</code></td><td>Up to 240 eligible replacement candidates previously discovered.</td></tr>
+        <tr><td><code>ycf_api_state</code></td><td>API backoff and rate-limit counters.</td></tr>
+        <tr><td><code>ycf_api_key</code></td><td>Your optional YouTube Data API v3 key. Stored separately and read only by the background worker.</td></tr>
+      </tbody>
+    </table>
+    <p>You can clear caches, reset statistics, reset settings and remove the API key from <strong>API &amp; advanced</strong>. Removing the extension or clearing the browser's extension data removes all stored data.</p>
+
+    <h2>Optional YouTube Data API v3</h2>
+    <p>If you add a YouTube Data API v3 key in <strong>API &amp; advanced</strong>, the extension's background worker sends requests directly to Google at <code>https://www.googleapis.com/youtube/v3</code> to:</p>
+    <ul>
+      <li>validate the key;</li>
+      <li>fetch public video and channel metadata (including the channel's self-reported country when available);</li>
+      <li>search for public videos using topic keywords to find replacement candidates.</li>
+    </ul>
+    <p>These requests include the search query/keywords derived from a blocked video's title, video/channel IDs and your API key. They are subject to Google's Privacy Policy and YouTube API Services Terms. The extension does not operate a proxy or send these requests to any server controlled by the extension's authors. No API requests are made if you do not add a key.</p>
+
+    <h3>API key handling</h3>
+    <ul>
+      <li>The key is stored under a separate <code>ycf_api_key</code> storage key and is read only by the background worker.</li>
+      <li>It is not included in content scripts, the popup, exported settings files or the page's JavaScript context.</li>
+      <li>It is excluded from import files; importing settings never overwrites or injects a key.</li>
+      <li>It is never hard-coded in source code or public repositories.</li>
+      <li>It is transmitted only to Google's YouTube Data API endpoint as the <code>key</code> parameter.</li>
+      <li>You can remove it at any time with <strong>Remove key</strong>.</li>
+    </ul>
+
+    <h2>Permissions</h2>
+    <table>
+      <thead><tr><th>Permission</th><th>Why it is needed</th></tr></thead>
+      <tbody>
+        <tr><td><code>storage</code></td><td>Save settings, statistics, review items, caches, detected channels and the optional API key locally.</td></tr>
+        <tr><td>Host access to <code>https://www.youtube.com/*</code> and <code>https://youtube.com/*</code></td><td>Read and filter recommendation cards on YouTube, read same-origin watch-page player metadata for audio-language detection, call YouTube's public oEmbed endpoint for missing channel names, and inject replacement styles.</td></tr>
+        <tr><td>Host access to <code>https://www.googleapis.com/*</code></td><td>Optional YouTube Data API v3 calls, only when you configure a key.</td></tr>
+      </tbody>
+    </table>
+    <p>The extension does not request <code>tabs</code>, <code>history</code>, <code>cookies</code>, <code>webRequest</code>, <code>downloads</code> or access to all websites. In Firefox MV3, host permissions are optional and may need to be granted by you (the popup provides a <strong>Grant access</strong> button).</p>
+
+    <h2>Data sharing and third parties</h2>
+    <ul>
+      <li><strong>We do not sell, rent, share or transfer your data.</strong> There is no server backend and no analytics provider.</li>
+      <li>No data is shared with third parties except the optional requests to Google's YouTube Data API described above, initiated by you configuring a key.</li>
+      <li>Country flag images are bundled locally; the extension does not request remote images or fonts from third parties. Replacement thumbnails are loaded from <code>i.ytimg.com</code>, YouTube's normal image host, just like YouTube's own thumbnails.</li>
+    </ul>
+
+    <h2>Children's privacy</h2>
+    <p>The extension is a general-purpose content-filtering tool and is not directed at children. It does not knowingly collect personal information from anyone.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the updated version will be included with the extension and the effective date above will be revised.</p>
+
+    <h2>Contact</h2>
+    <p>This is a self-contained, local browser extension with no server operator. For questions about the code or data handling, open an issue in the project repository: <a href="https://github.com/needyamin/IndOut">https://github.com/needyamin/IndOut</a>. Security reports can be sent privately through a <a href="https://github.com/needyamin/IndOut/security/advisories/new">private security advisory</a>.</p>
+
+    <footer>
+      <p>MIT license · IndOut (formerly YouTube Country Filter) · Not affiliated with or endorsed by YouTube or Google.</p>
+    </footer>
+  </div>
+</body>
+</html>
