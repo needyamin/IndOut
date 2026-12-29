@@ -65,6 +65,12 @@ function validateExtension(baseDir, manifestName, label) {
   const ctx = label || manifestName || "extension";
   if (manifest.manifest_version !== 3) throw new Error(ctx + ": manifest_version must be 3");
   if (!manifest.name || !manifest.version) throw new Error(ctx + ": missing name or version");
+  // Chrome Web Store / AMO manifest field limits.
+  if (manifest.name.length > 75) throw new Error(ctx + ": name exceeds 75 characters (" + manifest.name.length + ")");
+  if (manifest.short_name && manifest.short_name.length > 12) throw new Error(ctx + ": short_name exceeds 12 characters (" + manifest.short_name.length + ")");
+  if (manifest.description && manifest.description.length > 132) {
+    throw new Error(ctx + ": description exceeds 132 characters (" + manifest.description.length + ")");
+  }
   for (const size of ["16", "32", "48", "128"]) {
     checkFile(baseDir, manifest.icons[size], ctx + " icons");
   }

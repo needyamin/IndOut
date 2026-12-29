@@ -3,18 +3,8 @@
   "name": "IndOut",
   "short_name": "IndOut",
   "version": "1.1.4",
-  "description": "IndOut — filter YouTube recommendations by creator country and replace blocked videos with relevant alternatives from allowed countries.",
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "youtube-country-filter@blockflok.dev",
-      "strict_min_version": "142.0",
-      "data_collection_permissions": {
-        "required": [
-          "none"
-        ]
-      }
-    }
-  },
+  "description": "Hide YouTube recommendations by creator country and spoken language. Optionally replace them with allowed-country videos.",
+  "minimum_chrome_version": "110",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -36,15 +26,7 @@
     "open_in_tab": true
   },
   "background": {
-    "scripts": [
-      "utils/logger.js",
-      "utils/scoring.js",
-      "data/countries.js",
-      "data/language-map.js",
-      "utils/storage.js",
-      "utils/replacement.js",
-      "background/service-worker.js"
-    ]
+    "service_worker": "background/service-worker.js"
   },
   "permissions": [
     "storage"

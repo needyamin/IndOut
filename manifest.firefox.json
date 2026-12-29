@@ -3,7 +3,7 @@
   "name": "IndOut",
   "short_name": "IndOut",
   "version": "1.1.4",
-  "description": "IndOut — filter YouTube recommendations by creator country and replace blocked videos with relevant alternatives from allowed countries.",
+  "description": "Hide YouTube recommendations by creator country and spoken language. Optionally replace them with allowed-country videos.",
   "browser_specific_settings": {
     "gecko": {
       "id": "youtube-country-filter@blockflok.dev",
