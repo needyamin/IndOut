@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>IndOut</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand__logo" src="../icons/icon48.png" alt="">
+        <div class="brand__text">
+          <div class="brand__name">IndOut</div>
+          <div class="brand__sub">for YouTube</div>
+        </div>
+      </div>
+      <label class="switch" title="Enable or disable filtering">
+        <input type="checkbox" id="masterToggle" aria-label="Enable IndOut">
+        <span class="switch__track"><span class="switch__thumb"></span></span>
+      </label>
+    </header>
+
+    <div class="banner hidden" id="permissionBanner">
+      <div class="banner__text">Firefox needs permission to run on YouTube pages.</div>
+      <button type="button" class="btn btn--small btn--primary" id="grantAccessBtn">Grant access</button>
+    </div>
+
+    <section class="status-card" id="statusCard" aria-live="polite">
+      <div class="status-card__top">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">Loading…</span>
+        <span class="status-mode" id="statusMode">Strict mode</span>
+      </div>
+      <div class="status-card__page" id="pageStatus">Checking this tab…</div>
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat__value" id="statBlocked">0</span>
+          <span class="stat__label">Blocked</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" id="statReplaced">0</span>
+          <span class="stat__label">Replaced</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" id="statAllowed">0</span>
+          <span class="stat__label">Allowed</span>
+        </div>
+      </div>
+      <div class="status-card__foot">All-time totals since your last stats reset</div>
+    </section>
+
+    <section class="section">
+      <div class="section__head">
+        <h2>Filtering mode</h2>
+        <button type="button" class="link-btn" id="openFilteringBtn">Details</button>
+      </div>
+      <div class="segmented" id="modeSelector" role="radiogroup" aria-label="Filtering mode">
+        <button type="button" class="segmented__btn" data-mode="strict" role="radio">Strict</button>
+        <button type="button" class="segmented__btn" data-mode="channel" role="radio">Channel</button>
+        <button type="button" class="segmented__btn" data-mode="language" role="radio">Language</button>
+      </div>
+      <p class="hint" id="modeHint"></p>
+    </section>
+
+    <section class="section">
+      <div class="section__head">
+        <h2>Quick countries</h2>
+        <button type="button" class="link-btn" id="openCountriesBtn">Manage</button>
+      </div>
+      <div class="quick-countries" id="quickCountries"></div>
+      <p class="hint">Tap a neutral country to allow it, or an allowed country to remove it. Blocked origins are managed in full settings.</p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn--ghost" id="pauseBtn">Pause</button>
+      <button type="button" class="btn btn--primary" id="openOptionsBtn">
+        Open full settings
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <footer class="footer">
+      <span class="footer__dot"></span>
+      <span>Local-only processing. No browsing data leaves your browser.</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="../data/countries.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

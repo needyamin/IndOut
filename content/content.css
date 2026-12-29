@@ -1,0 +1,442 @@
+/* Injected into YouTube. All selectors are scoped with .ycf- prefixes. */
+
+.ycf-replacement {
+  --ycf-text: var(--yt-spec-text-primary, #f1f1f1);
+  --ycf-muted: var(--yt-spec-text-secondary, #aaaaaa);
+  box-sizing: border-box;
+  color: var(--ycf-text);
+  font-family: "Roboto", "Arial", sans-serif;
+  min-width: 0;
+  width: 100%;
+}
+
+.ycf-replacement *,
+.ycf-replacement *::before,
+.ycf-replacement *::after {
+  box-sizing: border-box;
+}
+
+.ycf-replacement a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ycf-replacement__thumb-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #272727;
+}
+
+.ycf-replacement__thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #202020;
+}
+
+.ycf-replacement__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.ycf-replacement__thumb:hover img {
+  transform: scale(1.025);
+}
+
+.ycf-replacement__badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 10, 10, 0.78);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.ycf-replacement__meta {
+  min-width: 0;
+  padding-top: 10px;
+}
+
+.ycf-replacement__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--ycf-text);
+}
+
+.ycf-replacement__title:hover {
+  color: var(--yt-spec-text-primary, #ffffff);
+}
+
+.ycf-replacement__channel {
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ycf-muted);
+}
+
+.ycf-replacement__flag {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  margin-right: 5px;
+  vertical-align: -1px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.ycf-replacement__note {
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ycf-muted);
+}
+
+/* Compact sidebar card */
+.ycf-replacement--compact {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.ycf-replacement--compact .ycf-replacement__thumb-wrap {
+  flex: 0 0 168px;
+  width: 168px;
+  max-width: 46%;
+  border-radius: 8px;
+}
+
+.ycf-replacement--compact .ycf-replacement__thumb {
+  border-radius: 8px;
+}
+
+.ycf-replacement--compact .ycf-replacement__meta {
+  flex: 1 1 auto;
+  padding-top: 0;
+}
+
+.ycf-replacement--compact .ycf-replacement__title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.ycf-replacement--compact .ycf-replacement__channel {
+  font-size: 12px;
+  line-height: 18px;
+  margin-top: 3px;
+}
+
+.ycf-replacement--compact .ycf-replacement__note {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+/* Search / list card */
+.ycf-replacement--list {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.ycf-replacement--list .ycf-replacement__thumb-wrap {
+  flex: 0 0 246px;
+  width: 246px;
+  max-width: 42%;
+}
+
+.ycf-replacement--list .ycf-replacement__meta {
+  flex: 1 1 auto;
+  padding-top: 0;
+}
+
+.ycf-replacement--list .ycf-replacement__title {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.ycf-replacement--list .ycf-replacement__channel {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+/* Shorts card (home shelf / grid) */
+.ycf-replacement--short {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.ycf-replacement--short .ycf-replacement__thumb {
+  aspect-ratio: 9 / 16;
+}
+
+.ycf-replacement--short .ycf-replacement__meta {
+  padding-top: 8px;
+}
+
+.ycf-replacement--short .ycf-replacement__title {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Shorts player overlay: replaces the whole vertical slot without
+   touching the underlying YouTube player controls until replaced. */
+.ycf-short-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0f0f0f;
+  color: #ffffff;
+}
+
+.ycf-short-overlay.ycf-replacement--short {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.ycf-short-overlay .ycf-replacement__thumb-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 0;
+  background: #0f0f0f;
+}
+
+.ycf-short-overlay .ycf-replacement__thumb {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.ycf-short-overlay .ycf-replacement__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 48px 16px 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 55%, rgba(0, 0, 0, 0) 100%);
+}
+
+.ycf-short-overlay .ycf-replacement__title {
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 22px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.ycf-short-overlay .ycf-replacement__channel,
+.ycf-short-overlay .ycf-replacement__note {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ycf-short-overlay--blocked {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(229, 72, 77, 0.18), transparent 55%),
+    #0f0f0f;
+}
+
+.ycf-short-overlay__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 300px;
+}
+
+.ycf-short-overlay__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(229, 72, 77, 0.16);
+  color: #ff8b8f;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.ycf-short-overlay__title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ycf-short-overlay__sub {
+  font-size: 12px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.ycf-short-overlay__next {
+  margin-top: 8px;
+  padding: 9px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.ycf-short-overlay__next:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Review badge for uncertain classifications */
+.ycf-card-review {
+  position: relative;
+}
+
+.ycf-review-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 25;
+  max-width: calc(100% - 16px);
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.95);
+  color: #1c1300;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.ycf-review-badge:hover {
+  background: #fbbf24;
+  transform: translateY(-1px);
+}
+
+.ycf-card-hidden {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .ycf-replacement--list {
+    flex-direction: column;
+  }
+  .ycf-replacement--list .ycf-replacement__thumb-wrap {
+    flex-basis: auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* A card awaiting its audio-language probe shows a loading placeholder
+   (shimmering skeleton + spinner) instead of its content. The card keeps its
+   natural size, so the grid/sidebar layout stays stable, and no
+   blocked-language video is painted while it is being checked. The overlay is
+   drawn with pseudo-elements, so YouTube re-renders cannot remove it. */
+.ycf-pending {
+  position: relative !important;
+  pointer-events: none !important;
+}
+
+.ycf-pending > * {
+  visibility: hidden !important;
+}
+
+.ycf-pending::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  border-radius: 12px;
+  background-color: rgba(128, 128, 128, 0.1);
+  background-image: linear-gradient(
+    100deg,
+    rgba(128, 128, 128, 0.1) 20%,
+    rgba(128, 128, 128, 0.24) 50%,
+    rgba(128, 128, 128, 0.1) 80%
+  );
+  background-size: 200% 100%;
+  animation: ycf-shimmer 1.4s linear infinite;
+  pointer-events: none;
+}
+
+.ycf-pending::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 36;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid rgba(128, 128, 128, 0.32);
+  border-top-color: #7a7a7a;
+  animation: ycf-spin 0.8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes ycf-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes ycf-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ycf-pending::before {
+    animation: none;
+  }
+}

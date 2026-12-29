@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>IndOut — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app" id="optionsApp">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <img src="../icons/icon48.png" alt="" class="sidebar__logo">
+        <div>
+          <div class="sidebar__name">IndOut</div>
+          <div class="sidebar__version">for YouTube · v1.1.4</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Settings sections">
+        <button type="button" class="nav-btn is-active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z" fill="currentColor"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="countries">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 12h16.4M12 3.5c2.3 2.2 3.5 5.2 3.5 8.5s-1.2 6.3-3.5 8.5c-2.3-2.2-3.5-5.2-3.5-8.5S9.7 5.7 12 3.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Countries</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="filtering">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span>Filtering</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="recommendations">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>
+          <span>Recommendations</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="review">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 4.5 6.7v5.4c0 4.2 3 7.4 7.5 8.4 4.5-1 7.5-4.2 7.5-8.4V6.7L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.1 2.1L15.2 10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Review queue</span>
+          <span class="nav-badge hidden" id="reviewNavCount">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="advanced">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" stroke="currentColor" stroke-width="1.8"/><path d="M19.2 13.4a7.6 7.6 0 0 0 0-2.8l1.6-1.2-1.8-3.1-1.9.8a7.8 7.8 0 0 0-2.4-1.4L14.4 3h-3.6l-.3 2.7c-.9.3-1.7.8-2.4 1.4l-1.9-.8-1.8 3.1 1.6 1.2a7.6 7.6 0 0 0 0 2.8l-1.6 1.2 1.8 3.1 1.9-.8c.7.6 1.5 1.1 2.4 1.4l.3 2.7h3.6l.3-2.7c.9-.3 1.7-.8 2.4-1.4l1.9.8 1.8-3.1-1.6-1.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>API &amp; advanced</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__foot">
+        <div class="mini-status">
+          <span class="status-dot" id="sidebarStatusDot"></span>
+          <div class="mini-status__text">
+            <strong id="sidebarStatusText">Loading…</strong>
+            <span id="sidebarMode">Strict mode</span>
+          </div>
+        </div>
+        <p class="sidebar__privacy">All classification happens locally in your browser. The optional API key is stored only in extension storage.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__titles">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Your filtering activity at a glance.</p>
+        </div>
+        <div class="topbar__actions">
+          <span class="status-chip" id="topStatus"><span class="status-dot" id="topStatusDot"></span><span id="topStatusText">Loading…</span></span>
+          <button type="button" class="btn btn--ghost btn--small" id="topPauseBtn">Pause</button>
+          <label class="switch" title="Enable or disable filtering">
+            <input type="checkbox" id="topEnabledToggle" aria-label="Enable filtering">
+            <span class="switch__track"><span class="switch__thumb"></span></span>
+          </label>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- DASHBOARD -->
+        <section class="tab-panel is-active" id="tab-dashboard" data-panel="dashboard">
+          <div class="hero card">
+            <div class="hero__main">
+              <div class="hero__eyebrow"><span class="status-dot" id="heroStatusDot"></span><span id="heroStatus">Protection active</span></div>
+              <h2 class="hero__title">A calmer YouTube feed, <span>chosen by you.</span></h2>
+              <p class="hero__desc" id="heroDesc">Blocked-origin recommendations are removed and replaced with relevant videos from your allowed countries.</p>
+              <div class="hero__meta">
+                <span class="pill pill--accent" id="heroMode">Strict mode</span>
+                <span class="hero__since" id="heroSince"></span>
+              </div>
+              <div class="hero__actions">
+                <button type="button" class="btn btn--primary" id="heroReviewBtn">Review uncertain matches</button>
+                <button type="button" class="btn btn--ghost" id="heroResetStatsBtn">Reset stats</button>
+              </div>
+            </div>
+            <div class="hero__gauge">
+              <div class="gauge" id="dashEffectivenessRing" style="--pct: 0">
+                <div class="gauge__inner">
+                  <span class="gauge__value" id="dashEffectiveness">0%</span>
+                  <span class="gauge__label">Effectiveness</span>
+                </div>
+              </div>
+              <p class="gauge__hint">Blocked share of decisive classifications</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card card">
+              <div class="stat-card__icon stat-card__icon--violet">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5 12 4l8 2.5v5.8c0 4.3-3.1 7.6-8 8.7-4.9-1.1-8-4.4-8-8.7V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.3 11.7 11.2 14l3.8-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="stat-card__label">Videos scanned</div>
+              <div class="stat-card__value" id="dashScanned">0</div>
+              <div class="stat-card__hint">Unique recommendations evaluated</div>
+            </article>
+            <article class="stat-card card">
+              <div class="stat-card__icon stat-card__icon--red">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="m6.5 6.5 11 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </div>
+              <div class="stat-card__label">Videos blocked</div>
+              <div class="stat-card__value" id="dashBlocked">0</div>
+              <div class="stat-card__hint">Removed or replaced by your rules</div>
+            </article>
+            <article class="stat-card card">
+              <div class="stat-card__icon stat-card__icon--blue">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h11.5a3.5 3.5 0 1 1 0 7H8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m7.5 6-3.5 3.5L7.5 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="stat-card__label">Videos replaced</div>
+              <div class="stat-card__value" id="dashReplaced">0</div>
+              <div class="stat-card__hint">Relevant alternatives placed in-slot</div>
+            </article>
+            <article class="stat-card card">
+              <div class="stat-card__icon stat-card__icon--green">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 12.2 2.5 2.5 5.2-5.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="stat-card__label">Videos allowed</div>
+              <div class="stat-card__value" id="dashAllowed">0</div>
+              <div class="stat-card__hint">Passed the filter and stayed visible</div>
+            </article>
+            <article class="stat-card card">
+              <div class="stat-card__icon stat-card__icon--amber">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 3.8 19h16.4L12 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5v4.2M12 16.5v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="stat-card__label">Flagged for review</div>
+              <div class="stat-card__value" id="dashUncertain">0</div>
+              <div class="stat-card__hint">Uncertain matches left visible for you</div>
+            </article>
+            <article class="stat-card card">
+              <div class="stat-card__icon stat-card__icon--slate">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </div>
+              <div class="stat-card__label">Current mode</div>
+              <div class="stat-card__value stat-card__value--text" id="dashMode">Strict</div>
+              <div class="stat-card__hint" id="dashModeHint">Confidence threshold 65%</div>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>Blocked by origin</h3>
+                  <p>Countries attributed to videos removed by the filter.</p>
+                </div>
+              </div>
+              <div class="breakdown" id="countryBreakdown"></div>
+            </section>
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>Blocked by language</h3>
+                  <p>Languages behind blocked videos, including language-mode blocks.</p>
+                </div>
+              </div>
+              <div class="breakdown" id="languageBreakdown"></div>
+            </section>
+          </div>
+
+          <section class="card panel how-it-works">
+            <div class="panel__head">
+              <div>
+                <h3>How the filter works</h3>
+                <p>Three local steps run every time YouTube loads recommendations.</p>
+              </div>
+              <span class="pill pill--soft" id="dashUnknownPill">0 unclassified</span>
+            </div>
+            <div class="steps">
+              <div class="step">
+                <span class="step__num">01</span>
+                <h4>Detect</h4>
+                <p>Channel country, language, script, channel description and title/description terms are scored together — never a single keyword.</p>
+              </div>
+              <div class="step">
+                <span class="step__num">02</span>
+                <h4>Decide</h4>
+                <p>Your mode, country lists, language blacklist, threshold and unknown-content policy turn the score into a block, allow or review decision.</p>
+              </div>
+              <div class="step">
+                <span class="step__num">03</span>
+                <h4>Replace</h4>
+                <p>Blocked cards are hidden and, when an allowed-country alternative is available, the slot is filled with a native-looking replacement that never autoplays.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- COUNTRIES -->
+        <section class="tab-panel" id="tab-countries" data-panel="countries">
+          <div class="card panel panel--intro">
+            <div class="panel__head">
+              <div>
+                <h3>Country rules</h3>
+                <p>Blocked origins are filtered out. Allowed countries pass. Neutral countries follow the “Other countries” switch below.</p>
+              </div>
+              <div class="inline-stats">
+                <span class="pill pill--red"><strong id="blockedCount">0</strong> blocked</span>
+                <span class="pill pill--green"><strong id="allowedCount">0</strong> allowed</span>
+                <span class="pill pill--soft"><strong id="neutralCount">0</strong> neutral</span>
+              </div>
+            </div>
+            <div class="other-toggle-row">
+              <div>
+                <strong>Allow other countries</strong>
+                <p id="otherCountriesHint">When on, any country that is not explicitly blocked is treated as allowed. Turn off to allow only the countries marked “Allow”.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="otherCountriesToggle" aria-label="Allow other countries">
+                <span class="switch__track"><span class="switch__thumb"></span></span>
+              </label>
+            </div>
+            <div class="legend">
+              <span><i class="legend__dot legend__dot--red"></i><strong>Blocked</strong> — always filtered (if detected with enough confidence)</span>
+              <span><i class="legend__dot legend__dot--green"></i><strong>Allowed</strong> — accepted as a destination country</span>
+              <span><i class="legend__dot legend__dot--gray"></i><strong>Neutral</strong> — follows “Other countries”</span>
+              <span><i class="legend__dot legend__dot--amber"></i><strong>Unknown / unclassified</strong> — follows the policy in Filtering</span>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <div class="panel__head panel__head--search">
+              <div>
+                <h3>All countries</h3>
+                <p>Set each country to Block, Neutral or Allow. A country cannot be both blocked and allowed.</p>
+              </div>
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input type="search" id="countrySearch" placeholder="Search countries…" autocomplete="off" aria-label="Search countries">
+              </div>
+            </div>
+            <div class="country-list" id="countryList" role="list"></div>
+            <div class="empty-state hidden" id="countryEmpty">
+              <p>No countries match your search.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FILTERING -->
+        <section class="tab-panel" id="tab-filtering" data-panel="filtering">
+          <div class="card panel">
+            <div class="panel__head">
+              <div>
+                <h3>Filtering mode</h3>
+                <p>Choose how the engine combines evidence. You can switch at any time; recommendations are re-evaluated immediately.</p>
+              </div>
+            </div>
+            <div class="mode-grid" id="modeCards">
+              <button type="button" class="mode-card" data-mode="strict">
+                <span class="mode-card__icon mode-card__icon--violet">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 4.5 6.7v5.4c0 4.2 3 7.4 7.5 8.4 4.5-1 7.5-4.2 7.5-8.4V6.7L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.1 2.1L15.2 10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="mode-card__body">
+                  <span class="mode-card__title">Strict mode <span class="mode-card__badge">Recommended</span></span>
+                  <span class="mode-card__desc">Combines channel, language, script and keyword signals with confidence scoring. Catches Indian regional-language content when evidence supports Indian origin, and flags uncertain matches for review.</span>
+                </span>
+                <span class="mode-card__check"></span>
+              </button>
+              <button type="button" class="mode-card" data-mode="channel">
+                <span class="mode-card__icon mode-card__icon--blue">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5h8M8 13.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span class="mode-card__body">
+                  <span class="mode-card__title">Channel mode</span>
+                  <span class="mode-card__desc">Blocks videos from channels identified as belonging to a blocked country. Channels that merely use Indian languages are not blocked automatically in this mode.</span>
+                </span>
+                <span class="mode-card__check"></span>
+              </button>
+              <button type="button" class="mode-card" data-mode="language">
+                <span class="mode-card__icon mode-card__icon--amber">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h10M9 3.5v2M6.5 5.5c.4 3.3 2.3 6 5 7.5M11.5 5.5c-.5 3.2-2.5 5.8-5.5 7.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m13 20 3.6-9 3.6 9M14.3 17h4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="mode-card__body">
+                  <span class="mode-card__title">Language mode</span>
+                  <span class="mode-card__desc">Blocks selected languages independently of channel country. Customize the language blacklist below. Country lists and channel overrides are ignored in this mode.</span>
+                </span>
+                <span class="mode-card__check"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>Confidence threshold</h3>
+                  <p>How much India-origin probability is needed before a video can be blocked.</p>
+                </div>
+                <output class="threshold-output" id="thresholdValue" for="thresholdRange">65%</output>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="thresholdRange" min="50" max="95" step="1" value="65" aria-label="Confidence threshold">
+                <div class="range-labels"><span>50% · broader filtering</span><span>95% · stricter</span></div>
+              </div>
+              <p class="hint" id="thresholdHint">Videos with an India-origin probability of 65% or higher can be blocked when supporting confidence is sufficient.</p>
+            </section>
+
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>Uncertain content</h3>
+                  <p>What happens when the evidence is not strong enough for a confident decision.</p>
+                </div>
+              </div>
+              <label class="field">
+                <span class="field__label">Unknown or unclassified videos</span>
+                <select id="unknownPolicy">
+                  <option value="allow">Allow — keep visible</option>
+                  <option value="review">Flag for review — keep visible with a badge</option>
+                  <option value="hide">Hide — remove from the feed</option>
+                </select>
+                <span class="field__hint">Used when there is no reliable country evidence (for example, no channel metadata and a neutral title).</span>
+              </label>
+              <label class="field">
+                <span class="field__label">Uncertain matches (review band)</span>
+                <select id="uncertainPolicy">
+                  <option value="allow">Allow — keep visible</option>
+                  <option value="review">Flag for review — keep visible with a badge</option>
+                  <option value="hide">Hide — remove from the feed</option>
+                </select>
+                <span class="field__hint">Used when the India signal is meaningful but below the blocking threshold or lacks supporting confidence.</span>
+              </label>
+            </section>
+          </div>
+
+          <section class="card panel">
+            <div class="panel__head">
+              <div>
+                <h3>Language blacklist</h3>
+                <p>Used by Language mode. Add any language you do not want recommended, regardless of the creator’s country.</p>
+              </div>
+              <span class="pill pill--soft" id="languageModeNote">Only active in Language mode</span>
+            </div>
+            <div class="chips" id="languageChips"></div>
+            <div class="add-row">
+              <select id="languageAddSelect" aria-label="Add a language to the blacklist">
+                <option value="">Add a language…</option>
+              </select>
+              <button type="button" class="btn btn--ghost btn--small" id="addLanguageBtn">Add language</button>
+            </div>
+            <p class="hint">Language detection uses API language metadata, Unicode script analysis and romanized Hindi (Hinglish) markers. Ambiguous text is treated as uncertain rather than blocked outright.</p>
+          </section>
+        </section>
+
+        <!-- RECOMMENDATIONS -->
+        <section class="tab-panel" id="tab-recommendations" data-panel="recommendations">
+          <div class="two-col two-col--wide">
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>Recommendation replacement</h3>
+                  <p>Control what happens after a video is blocked and where filtering runs.</p>
+                </div>
+              </div>
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span><strong>Enable automatic replacement</strong><small>Off by default. When enabled, fill blocked slots with an allowed-country alternative instead of leaving the card hidden.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="replacementEnabled" aria-label="Enable automatic replacement"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Topic-matched replacements</strong><small>Use keywords from the original title and category to search for a relevant alternative. Turn off for broader category-based discovery.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="topicMatchedReplacement" aria-label="Topic-matched replacements"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Show “Replaced” badge</strong><small>Display a small pill on replacement thumbnails. Replacement notes always say whether the country was verified.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="showReplacementBadge" aria-label="Show replaced badge"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+              </div>
+            </section>
+
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>Where filtering runs</h3>
+                  <p>Choose which YouTube surfaces are processed.</p>
+                </div>
+              </div>
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span><strong>Homepage recommendations</strong><small>Filter the main YouTube home feed and shelves.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="filterHomepage" aria-label="Filter homepage"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Watch-page sidebar</strong><small>Filter “Up next” and related videos beside the player.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="filterSidebar" aria-label="Filter watch sidebar"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Shorts</strong><small>Filter Shorts cards and overlay blocked Shorts in the player.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="filterShorts" aria-label="Filter Shorts"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Search results</strong><small>On by default. Filter videos returned by YouTube search.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="filterSearch" aria-label="Filter search results"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Subscriptions feed</strong><small>On by default. Filter videos in your subscriptions feed. Does not touch account data.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="filterSubscriptions" aria-label="Filter subscriptions"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Channel &amp; other pages</strong><small>On by default. Filter channel pages, playlists (including the watch-page playlist panel), hashtags, trending and other feeds.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="filterOtherPages" aria-label="Filter channel and other pages"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Inspect audio language</strong><small>Recommended. Checks the original audio track and spoken language of videos that look allowed, so English-titled videos with Hindi (or other blocked-language) audio are caught. Cards show a loading placeholder until this check finishes, then appear once verified. Videos opened by direct URL keep playing normally; only recommendations are filtered.</small></span>
+                  <span class="switch"><input type="checkbox" data-setting="audioProbeEnabled" aria-label="Inspect audio language"><span class="switch__track"><span class="switch__thumb"></span></span></span>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <div class="two-col">
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>Replacement discovery</h3>
+                  <p>How alternatives are found when a slot needs a new video.</p>
+                </div>
+              </div>
+              <div class="api-status" id="replacementApiStatus">
+                <span class="status-dot" id="replacementApiDot"></span>
+                <div>
+                  <strong id="replacementApiTitle">Checking API status…</strong>
+                  <p id="replacementApiHint"></p>
+                </div>
+              </div>
+              <button type="button" class="btn btn--ghost btn--small" id="configureApiBtn">Configure YouTube Data API</button>
+              <ul class="check-list">
+                <li>Eligible videos already seen in your feed are cached locally and reused when they are no longer visible.</li>
+                <li>With an API key, topic keywords are searched and each candidate channel’s self-reported country is checked.</li>
+                <li>Replacements are never autoplayed and never repeated within the same feed session.</li>
+                <li>If no allowed-country alternative can be found, the blocked slot stays hidden (or shows a “Filtered” overlay in Shorts).</li>
+              </ul>
+            </section>
+
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>Replacement limit</h3>
+                  <p>Cap how many slots can be replaced on a single YouTube page to keep pages light and predictable.</p>
+                </div>
+                <output class="threshold-output" id="maxReplacementsValue" for="maxReplacementsRange">24</output>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="maxReplacementsRange" min="0" max="50" step="1" value="24" aria-label="Maximum replacements per page">
+                <div class="range-labels"><span>0 · hide only</span><span>50 · maximum</span></div>
+              </div>
+              <p class="hint">When the limit is reached, further blocked videos are still hidden; they are just not replaced.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- REVIEW -->
+        <section class="tab-panel" id="tab-review" data-panel="review">
+          <div class="card panel panel--intro">
+            <div class="panel__head">
+              <div>
+                <h3>Review queue</h3>
+                <p>Uncertain classifications stay visible with a small badge. Reviewing them teaches the filter which channels to block or trust.</p>
+              </div>
+              <div class="inline-stats">
+                <span class="pill pill--soft" id="reviewCountText">0 items</span>
+                <button type="button" class="btn btn--ghost btn--small" id="clearReviewBtn">Clear queue</button>
+              </div>
+            </div>
+            <p class="hint">“Block channel” adds the channel to your blocked list and immediately removes its videos. “Trust channel” exempts it from country filtering. Language mode still follows the language blacklist.</p>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </section>
+
+        <!-- ADVANCED -->
+        <section class="tab-panel" id="tab-advanced" data-panel="advanced">
+          <div class="two-col two-col--wide">
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>YouTube Data API v3 <span class="pill pill--soft" id="apiStatusBadge">Not configured</span></h3>
+                  <p>Optional. Adds channel-country metadata and topic-matched replacement search. Everything works without it using local signals and cached eligible videos.</p>
+                </div>
+              </div>
+              <label class="field">
+                <span class="field__label">API key</span>
+                <div class="key-row">
+                  <input type="password" id="apiKeyInput" placeholder="AIza…" autocomplete="off" spellcheck="false" aria-label="YouTube Data API key">
+                  <button type="button" class="btn btn--ghost btn--small" id="toggleApiKeyBtn">Show</button>
+                </div>
+                <span class="field__hint">Stored under a separate key in <code>chrome.storage.local</code> (Firefox: <code>browser.storage.local</code>), read only by the background worker. Excluded from exported settings and content scripts; only sent to Google’s YouTube Data API when you add a key.</span>
+              </label>
+              <div class="button-row">
+                <button type="button" class="btn btn--primary btn--small" id="saveApiKeyBtn">Save &amp; validate key</button>
+                <button type="button" class="btn btn--ghost btn--small" id="removeApiKeyBtn">Remove key</button>
+              </div>
+              <p class="validation-msg hidden" id="apiValidationMsg" role="status"></p>
+              <div class="setup-steps">
+                <h4>How to configure a key</h4>
+                <ol>
+                  <li>Open the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> and create or select a project.</li>
+                  <li>Enable <strong>YouTube Data API v3</strong> under APIs &amp; Services → Library.</li>
+                  <li>Create an API key under Credentials. Restrict it to YouTube Data API v3 (and optionally the extension ID).</li>
+                  <li>Paste the key above and choose <strong>Save &amp; validate key</strong>.</li>
+                </ol>
+                <p class="hint">Quota note: <code>search.list</code> costs 100 units per call; the default daily quota is 10,000 units. The extension caches results and limits searches per page and per 10-minute window.</p>
+              </div>
+            </section>
+
+            <section class="card panel">
+              <div class="panel__head">
+                <div>
+                  <h3>Data &amp; privacy</h3>
+                  <p>Everything is stored locally. No analytics, no tracking, no third-party servers.</p>
+                </div>
+              </div>
+              <div class="data-list">
+                <div class="data-row">
+                  <div><strong>Metadata &amp; search cache</strong><small>Cached API results and eligible replacement videos. Clearing this does not change your settings.</small></div>
+                  <button type="button" class="btn btn--ghost btn--small" id="clearCachesBtn">Clear caches</button>
+                </div>
+                <div class="data-row">
+                  <div><strong>Statistics</strong><small>Scanned, blocked, replaced and allowed counts. Useful when testing your configuration.</small></div>
+                  <button type="button" class="btn btn--ghost btn--small" id="resetStatsBtn">Reset stats</button>
+                </div>
+                <div class="data-row">
+                  <div><strong>Export settings</strong><small>Download a JSON file with every setting except your API key.</small></div>
+                  <button type="button" class="btn btn--ghost btn--small" id="exportBtn">Export</button>
+                </div>
+                <div class="data-row">
+                  <div><strong>Import settings</strong><small>Load a previously exported JSON file. Your current API key is kept.</small></div>
+                  <button type="button" class="btn btn--ghost btn--small" id="importBtn">Import</button>
+                  <input type="file" id="importFile" accept="application/json,.json" hidden>
+                </div>
+                <div class="data-row data-row--danger">
+                  <div><strong>Reset all settings</strong><small>Restore defaults for modes, countries, languages, toggles and policies. Your API key is kept; remove it separately.</small></div>
+                  <button type="button" class="btn btn--danger btn--small" id="resetSettingsBtn">Reset settings</button>
+                </div>
+              </div>
+              <div class="permission-box" id="permissionBox">
+                <div>
+                  <strong>YouTube page access</strong>
+                  <p id="permissionsStatus">Checking permission…</p>
+                </div>
+                <button type="button" class="btn btn--primary btn--small hidden" id="grantPermissionBtn">Grant access</button>
+              </div>
+            </section>
+          </div>
+
+          <section class="card panel">
+            <div class="panel__head">
+              <div>
+                <h3>Limitations you should know</h3>
+                <p>Country origin cannot be known with certainty for every YouTube video. The filter is honest about uncertainty.</p>
+              </div>
+            </div>
+            <div class="limitations">
+              <div><strong>Channel country is optional.</strong><p>YouTube’s API only returns a channel’s country when the creator has set it. Many channels leave it blank, so the detector relies on channel description, language, script and topic signals.</p></div>
+              <div><strong>Language is not nationality.</strong><p>Hindi, Tamil or Bengali content can come from creators outside India, and Indian creators make content in many languages. Language alone is never treated as proof.</p></div>
+              <div><strong>Search is not a country oracle.</strong><p>YouTube search cannot filter by creator country. Replacement search uses region hints and then verifies each candidate channel’s self-reported country when available. Unverified candidates are labelled “Country not verified”.</p></div>
+              <div><strong>YouTube changes its DOM.</strong><p>Selectors use multiple fallbacks and are re-checked on a light periodic sweep. If YouTube ships a major redesign, some surfaces may need updated selectors.</p></div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal__card">
+      <h3 id="confirmTitle">Confirm action</h3>
+      <p id="confirmMessage"></p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn--danger" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../data/countries.js"></script>
+  <script src="../data/language-map.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

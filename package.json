@@ -1,0 +1,19 @@
+{
+  "name": "indout",
+  "version": "1.1.4",
+  "private": true,
+  "description": "IndOut \u2014 browser extension for Chrome and Firefox (Manifest V3)",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "data": "node scripts/generate-data-json.js",
+    "icons": "python scripts/generate_icons.py",
+    "build": "node scripts/generate-data-json.js && node scripts/build.js",
+    "package": "npm run build && python scripts/package.py",
+    "validate": "node scripts/validate-extension.js"
+  },
+  "devDependencies": {
+    "flag-icons": "^7.10.0",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1"
+  }
+}

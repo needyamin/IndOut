@@ -1,0 +1,9 @@
+node_modules/
+.ui-profile*/
+.e2e-profile/
+.real-profile*/
+.interact-profile/
+.shot-profile/
+.export-test.json
+screenshots/
+*.log
