@@ -471,6 +471,21 @@ Contributions are welcome — bug reports, selector fixes for new YouTube layout
 
 Please follow the existing code style: two-space indentation, double quotes, semicolons, and no runtime dependencies.
 
+### Release workflow
+
+GitHub Actions runs `npm test`, builds both browser targets, validates the manifests and packages the zips on every push to `main` and pull request (`.github/workflows/ci.yml`).
+
+To publish a release for both browsers:
+
+```bash
+# 1. Bump version in package.json, manifest.json, manifest.firefox.json and scripts/package.py
+# 2. Commit and push to main
+git tag v1.1.4
+git push origin v1.1.4
+```
+
+Pushing a `v*` tag triggers `.github/workflows/release.yml`, which verifies the tag matches both manifest versions and attaches `indout-chrome-vX.Y.Z.zip` and `indout-firefox-vX.Y.Z.zip` to a GitHub Release. Upload the Chrome zip to the Chrome Web Store and the Firefox zip to addons.mozilla.org (AMO).
+
 ---
 
 ## Security

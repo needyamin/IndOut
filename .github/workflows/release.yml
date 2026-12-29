@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit and integration tests
+        run: npm test
+
+      - name: Build both browser targets and package zips
+        run: npm run package
+
+      - name: Validate manifests and referenced assets
+        run: node scripts/validate-extension.js
+
+      - name: Verify tag matches Chrome and Firefox manifest versions
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          CHROME="$(node -p "require('./manifest.json').version")"
+          FIREFOX="$(node -p "require('./manifest.firefox.json').version")"
+          echo "tag=$TAG chrome=$CHROME firefox=$FIREFOX"
+          if [ "$TAG" != "$CHROME" ] || [ "$TAG" != "$FIREFOX" ]; then
+            echo "Tag must match both manifest versions." >&2
+            exit 1
+          fi
+
+      - name: Publish GitHub Release with Chrome and Firefox packages
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/indout-chrome-v*.zip
+            dist/indout-firefox-v*.zip
+          generate_release_notes: true
