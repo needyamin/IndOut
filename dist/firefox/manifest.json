@@ -4,7 +4,17 @@
   "short_name": "IndOut",
   "version": "1.1.4",
   "description": "Hide YouTube recommendations by creator country and spoken language. Optionally replace them with allowed-country videos.",
-  "minimum_chrome_version": "110",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-country-filter@blockflok.dev",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -26,7 +36,15 @@
     "open_in_tab": true
   },
   "background": {
-    "service_worker": "background/service-worker.js"
+    "scripts": [
+      "utils/logger.js",
+      "utils/scoring.js",
+      "data/countries.js",
+      "data/language-map.js",
+      "utils/storage.js",
+      "utils/replacement.js",
+      "background/service-worker.js"
+    ]
   },
   "permissions": [
     "storage"
