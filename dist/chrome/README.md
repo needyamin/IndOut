@@ -1,20 +1,63 @@
-# IndOut
+<p align="center">
+  <img src="icons/icon128.png" width="96" alt="IndOut logo">
+</p>
 
-**Version 1.1.4** · Chrome & Firefox (Manifest V3)
+<h1 align="center">IndOut</h1>
 
-> **IndOut** (formerly YouTube Country Filter) — the extension keeps its internal `ycf_` storage keys and settings format so existing settings and caches keep working after the rename.
+<p align="center">
+  <strong>Keep YouTube useful to you — filter out recommendations by creator country and spoken language.</strong>
+</p>
 
-A production-ready **Manifest V3 browser extension for Chrome and Firefox** that filters YouTube recommendations by the creator's likely country of origin and replaces blocked slots with relevant videos from allowed countries.
+<p align="center">
+  <a href="manifest.json"><img src="https://img.shields.io/badge/version-1.1.4-blue?style=flat-square" alt="Version 1.1.4"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License MIT"></a>
+  <a href="manifest.json"><img src="https://img.shields.io/badge/manifest-v3-orange?style=flat-square" alt="Manifest V3"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/tests-105%20passing-brightgreen?style=flat-square" alt="105 tests passing"></a>
+  <img src="https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox-blue?style=flat-square" alt="Chrome and Firefox">
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" alt="PRs welcome">
+</p>
 
-It is designed for a simple goal: keep the YouTube feed useful to **you** by removing recommendations you do not want, without breaking normal playback, navigation, or your account.
+---
 
-> Country origin is rarely available as a hard fact on YouTube. This extension is deliberately **evidence-based and probabilistic**. It never claims certainty from a single keyword, language, or script, and it labels unverified replacements honestly. See [Limitations](#limitations) and [PRIVACY.md](PRIVACY.md).
+## About IndOut
+
+**IndOut** (formerly YouTube Country Filter) is a production-ready **Manifest V3 browser extension for Chrome and Firefox**. It filters YouTube recommendations by the creator's likely country of origin and spoken language, and can replace blocked slots with relevant videos from allowed countries.
+
+It is built for one simple goal: keep your YouTube feed useful to **you** by removing recommendations you do not want, without breaking normal playback, navigation, or your account.
+
+> Country origin is rarely available as a hard fact on YouTube. IndOut is deliberately **evidence-based and probabilistic**. It never claims certainty from a single keyword, language, or script, and it labels unverified replacements honestly. See [Limitations](#limitations) and [PRIVACY.md](PRIVACY.md).
+
+> **Upgrading from YouTube Country Filter?** Internal `ycf_` storage keys, the settings format and the Firefox add-on ID are unchanged, so existing settings, caches and stats keep working after the rename.
+
+### Screenshots
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
 | Popup | Filtering | Review queue |
 | --- | --- | --- |
 | ![Popup](docs/screenshots/popup.png) | ![Filtering](docs/screenshots/filtering.png) | ![Review queue](docs/screenshots/review.png) |
+
+---
+
+## Table of Contents
+
+- [What's new in 1.1.4](#whats-new-in-114)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [How it works](#how-it-works)
+- [Replacement engine](#replacement-engine)
+- [YouTube Data API v3 (optional)](#youtube-data-api-v3-optional)
+- [Architecture](#architecture)
+- [Testing](#testing)
+- [Troubleshooting](#troubleshooting)
+- [Limitations](#limitations)
+- [Contributing](#contributing)
+- [Security](#security)
+- [Privacy](#privacy)
+- [Credits](#credits)
+- [License](#license)
 
 ---
 
@@ -52,6 +95,17 @@ It is designed for a simple goal: keep the YouTube feed useful to **you** by rem
 
 ---
 
+## Requirements
+
+| Component | Version |
+| --- | --- |
+| Chrome | 110 or newer (`minimum_chrome_version` in `manifest.json`) |
+| Firefox | 142 or newer (MV3 + `data_collection_permissions`) |
+| Node.js (development) | 20+ (tested on Node 22) |
+| Python 3 (development) | Only for icon generation and zip packaging |
+
+---
+
 ## Installation
 
 ### Option A — Load the built Chrome folder
@@ -62,8 +116,6 @@ It is designed for a simple goal: keep the YouTube feed useful to **you** by rem
 4. Click **Load unpacked** and select `dist/chrome`.
 5. Open or refresh `https://www.youtube.com/`. Pin the extension from the puzzle-piece menu if desired.
 
-Chrome requires version **110 or newer** (`minimum_chrome_version` in `manifest.json`).
-
 ### Option B — Load the built Firefox folder
 
 1. Run `npm install` and `npm run build` (or use the included `dist/firefox` folder).
@@ -72,7 +124,7 @@ Chrome requires version **110 or newer** (`minimum_chrome_version` in `manifest.
 4. If the popup shows **“Firefox needs permission to run on YouTube pages”**, click **Grant access**. You can also enable it under `about:addons` → IndOut → **Permissions** → “Access your data for youtube.com”.
 5. Open or refresh `https://www.youtube.com/`.
 
-Firefox requires version **142 or newer** (needed for MV3 plus the `data_collection_permissions` manifest declaration). Temporary add-ons are removed when Firefox restarts. For a permanent install, sign the package through [addons.mozilla.org](https://addons.mozilla.org/developers/) or use a Firefox build that permits unsigned add-ons.
+Temporary add-ons are removed when Firefox restarts. For a permanent install, sign the package through [addons.mozilla.org](https://addons.mozilla.org/developers/) or use a Firefox build that permits unsigned add-ons.
 
 > The Firefox manifest uses `background.scripts` (MV3 event page), while Chrome uses `background.service_worker`. The build script produces both variants from the same source.
 
@@ -85,12 +137,10 @@ After `npm run package`:
 
 ### Build from source
 
-Requirements: Node.js 20+ (tested on Node 22), npm, Python 3 (icon generation and zip packaging).
-
 ```bash
 npm install
 npm run build      # copies dist/chrome and dist/firefox, validates manifests/assets
-npm test           # 69 automated tests
+npm test           # 105 automated tests
 npm run package    # build + creates both zip archives
 ```
 
@@ -98,7 +148,7 @@ The root `manifest.json` is the Chrome manifest. `manifest.firefox.json` is the 
 
 ---
 
-## Using the extension
+## Usage
 
 ### Popup
 
@@ -124,7 +174,7 @@ Settings are stored with `chrome.storage.local` / `browser.storage.local` and pe
 
 ---
 
-## How detection works
+## How it works
 
 Every card is turned into a set of **evidence signals**, combined in log-odds space. The result is:
 
@@ -193,7 +243,7 @@ When a video is blocked because its channel was detected as originating from a c
 
 ---
 
-## How replacement works
+## Replacement engine
 
 By default replacement is **off** (`replacementEnabled: false`): blocked cards are hidden (`display: none`) and take no space, so the feed simply closes up with no replacement card. Turn on **Options → Recommendations → Enable automatic replacement** to fill blocked slots instead.
 
@@ -212,7 +262,7 @@ When replacement is enabled, the blocked card is hidden immediately and the exte
 
 ---
 
-## YouTube Data API v3 setup (optional)
+## YouTube Data API v3 (optional)
 
 1. Open [Google Cloud Console](https://console.cloud.google.com/) and create or select a project.
 2. Go to **APIs & Services → Library**, search for **YouTube Data API v3**, and enable it.
@@ -287,7 +337,7 @@ indout/
 npm test
 ```
 
-69 automated tests across 10 files:
+105 automated tests across 14 files:
 
 | Test file | Covers |
 | --- | --- |
@@ -336,7 +386,7 @@ npx web-ext run --source-dir dist/firefox --firefox "<path-to-firefox>" --no-rel
 
 ### Firefox shows “Access needed” / content script does not run
 
-Firefox MV3 treats host permissions as optional. Click **Grant access** in the popup, or enable “Access your data for youtube.com” under `about:addons` → the extension → **Permissions**, then reload YouTube. Also confirm Firefox is version 142+.
+Firefox MV3 treats host permissions as optional. Click **Grant access** in the popup, or enable “Access your data for youtube.com” under `about:addons` → IndOut → **Permissions**, then reload YouTube. Also confirm Firefox is version 142+.
 
 ### Blocked cards are hidden but never replaced
 
@@ -404,6 +454,33 @@ Blocked Shorts in the player are covered with a plain dark cover and the feed au
 - **Firefox temporary add-ons** disappear on restart; permanent installation requires signing.
 - **Country list scope.** The bundled list covers 84 countries plus an “Other countries” catch-all. Unlisted countries are treated as Other (or unknown policy if “Other countries” is off).
 - **Statistics are local and approximate by design.** They are not telemetry.
+- **YouTube only.** IndOut currently targets YouTube surfaces only; Facebook and Instagram are not filtered.
+
+---
+
+## Contributing
+
+Contributions are welcome — bug reports, selector fixes for new YouTube layouts, language/term improvements and documentation updates.
+
+1. Fork the repository and create a branch from `main`.
+2. Install dependencies with `npm install`.
+3. Make your change, and keep the runtime code bundler-free (classic scripts on the `YCF` namespace, no new build step).
+4. Run `npm test` and `npm run build` — all tests must pass and both `dist/chrome` and `dist/firefox` must validate.
+5. If you add a detection signal, include tests for both a positive case (blocked) and a false-positive guard (allowed).
+6. Open a pull request describing what changed and why.
+
+Please follow the existing code style: two-space indentation, double quotes, semicolons, and no runtime dependencies.
+
+---
+
+## Security
+
+IndOut handles no accounts, no passwords and no personal data, but two rules matter:
+
+- **Never commit an API key.** Keys live only in `storage.local` under `ycf_api_key`, are excluded from settings exports and content scripts, and are read only by the background worker. If you believe a key has been exposed, revoke it in the Google Cloud Console and save a new one.
+- **Report vulnerabilities privately.** If you find a security or privacy issue, please open a [private security advisory](https://github.com/needyamin/IndOut/security/advisories/new) on GitHub rather than a public issue, and include reproduction steps. You can expect an acknowledgement within a few days.
+
+The extension never modifies YouTube account state, cookies or login sessions, and makes no requests to servers operated by its authors. See [PRIVACY.md](PRIVACY.md) for the full data-handling policy.
 
 ---
 
@@ -419,6 +496,15 @@ See [PRIVACY.md](PRIVACY.md) for the full policy. Summary:
 
 ---
 
+## Credits
+
+- Country flag SVGs from [flag-icons](https://github.com/lipis/flag-icons) (MIT) — see `assets/flags/LICENSE.flag-icons.txt`.
+- Built with Node.js, [jsdom](https://github.com/jsdom/jsdom) and `node:test`; browser checks use [Playwright](https://playwright.dev/).
+
+---
+
 ## License
 
-MIT — see [LICENSE](LICENSE). Country flag SVGs are from [flag-icons](https://github.com/lipis/flag-icons) (MIT); see `assets/flags/LICENSE.flag-icons.txt`. YouTube is a trademark of Google LLC; this project is not affiliated with or endorsed by YouTube or Google.
+MIT — see [LICENSE](LICENSE).
+
+YouTube is a trademark of Google LLC; this project is not affiliated with or endorsed by YouTube or Google.
